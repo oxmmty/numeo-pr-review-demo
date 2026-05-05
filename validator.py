@@ -24,3 +24,10 @@ def validate_password(password: str) -> bool:
     has_lower = any(c.islower() for c in password)
     has_digit = any(c.isdigit() for c in password)
     return has_upper and has_lower and has_digit
+
+
+def validate_phone(p):
+    """Phone: optional leading +, then 7-15 digits."""
+    if not isinstance(p, str):
+        return False
+    return bool(re.match(r"^\+?[0-9]{7,15}$", p))
